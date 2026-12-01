@@ -11,6 +11,10 @@ export const Layout = () => {
   const { theme } = useTheme();
 
   useEffect(() => {
+    document.title = 'Rantau — Malaysian Student Resource Hub in France';
+  }, []);
+
+  useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, [location.pathname]);
 

@@ -102,7 +102,7 @@ export const ACADEMIC_RESOURCES = [
     ...adminResource(
       'French CV / Cover Letter Templates',
       null,
-      'Placeholder — community members can upload their own French-format CV and lettre de motivation templates here.',
+      'Community-shared French-format CV and lettre de motivation templates for internships, alternance, and student jobs.',
       ['cv', 'lettre-de-motivation', 'jobs'],
     ),
     category: 'academic',
@@ -111,7 +111,7 @@ export const ACADEMIC_RESOURCES = [
     ...adminResource(
       'BUT / French University System Explainer',
       null,
-      'Placeholder — a student-written guide to the BUT, Licence, Master and Grande École pathways.',
+      'A student-written guide to the BUT, Licence, Master and Grande École pathways in the French higher education system.',
       ['but', 'university', 'licence', 'master'],
     ),
     category: 'academic',

@@ -36,5 +36,11 @@ const FIREBASE_ERRORS = {
 export const friendlyError = (e) =>
   FIREBASE_ERRORS[e?.code] || e?.response?.data?.detail || e?.message || 'Something went wrong. Please try again.';
 
-export const googleMapsLink = (address, city) =>
-  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${address || ''} ${city || ''}`.trim())}`;
+export const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
+export const googleMapsLink = (address, city) => {
+  const a = (address || '').trim();
+  const c = (city || '').trim();
+  const q = !c || a.toLowerCase().includes(c.toLowerCase()) ? a : `${a} ${c}`.trim();
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+};

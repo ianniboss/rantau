@@ -13,7 +13,7 @@ import { StaggerGrid, StaggerItem } from '@/components/Stagger';
 import { CITIES, CITY_CENTERS, PLACE_CATEGORIES, labelFor } from '@/lib/constants';
 import { MapView, geocode, hasMaps } from '@/components/MapView';
 import { addPlace, addTip, fetchCity, fetchEvents } from '@/lib/db';
-import { friendlyError, googleMapsLink, isPastDate, timeAgo } from '@/lib/format';
+import { friendlyError, googleMapsLink, isPastDate, plural, timeAgo } from '@/lib/format';
 import { useAuth } from '@/hooks/useAuth';
 import { btnPrimary, btnSecondary, inputCls, labelCls, pillCls, focusRing } from '@/lib/ui';
 
@@ -102,7 +102,7 @@ export default function CityHub() {
           <Link to="/cities" className={`mb-auto mt-4 inline-flex min-h-[44px] items-center gap-1.5 self-start rounded-lg text-sm font-medium text-white/80 hover:text-white ${focusRing}`}><ArrowLeft size={16} /> All cities</Link>
           <p className="text-xs font-semibold uppercase tracking-wider text-my-yellow">City hub</p>
           <h1 className="font-heading text-4xl font-extrabold tracking-tight sm:text-5xl" data-testid="city-name">{name}</h1>
-          <p className="mt-2 text-sm text-white/80">{city?.studentCount || 0} Malaysian students · {city?.places?.length || 0} places · {local.length} upcoming events</p>
+          <p className="mt-2 text-sm text-white/80">{plural(city?.studentCount || 0, 'Malaysian student')} · {plural(city?.places?.length || 0, 'place')} · {plural(local.length, 'upcoming event')}</p>
         </div>
       </section>
 

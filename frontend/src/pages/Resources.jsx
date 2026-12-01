@@ -83,7 +83,7 @@ export default function Resources() {
         action={<Link to="/resources/new" data-testid="submit-resource-button" className={btnPrimary}><Plus size={16} /> Submit resource</Link>}
       />
 
-      <div className="mb-6 flex flex-col gap-3 md:flex-row md:items-center" data-testid="resource-filters">
+      <div className="mb-6 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between" data-testid="resource-filters">
         <div className="flex flex-wrap gap-2">
           <button data-testid="resource-tab-all" onClick={() => setTab('')} className={pillCls(!tab)}>All</button>
           {RESOURCE_CATEGORIES.map((c) => (
@@ -96,12 +96,12 @@ export default function Resources() {
             </button>
           )}
         </div>
-        <div className="flex flex-1 gap-2 md:justify-end">
-          <label className="relative flex-1 md:max-w-xs">
+        <div className="flex gap-2 lg:justify-end">
+          <label className="relative min-w-[200px] flex-1 sm:max-w-xs">
             <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink-muted" />
             <input data-testid="resource-search-input" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search title or tag…" className={`${inputCls} pl-9`} />
           </label>
-          <select data-testid="resource-sort-select" value={sort} onChange={(e) => setSort(e.target.value)} className={`${inputCls} w-auto`}>
+          <select data-testid="resource-sort-select" value={sort} onChange={(e) => setSort(e.target.value)} className={`${inputCls} !w-auto shrink-0`}>
             <option value="popular">Most popular</option>
             <option value="recent">Most recent</option>
           </select>

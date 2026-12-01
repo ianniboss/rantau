@@ -5,7 +5,7 @@ import { Page, PageHeader } from '@/components/Page';
 import { StaggerGrid, StaggerItem } from '@/components/Stagger';
 import { CITIES } from '@/lib/constants';
 import { fetchCities, fetchEvents } from '@/lib/db';
-import { isPastDate } from '@/lib/format';
+import { isPastDate, plural } from '@/lib/format';
 import { focusRing } from '@/lib/ui';
 
 const GRADIENTS = ['from-my-blue to-[#4a4ab8]', 'from-my-red to-flame', 'from-[#7a0a3a] to-my-red', 'from-[#0b3d91] to-my-blue', 'from-flame to-my-yellow', 'from-[#1b1b6b] to-[#7a0a3a]'];
@@ -33,8 +33,8 @@ export default function Cities() {
                 <div className="min-w-0">
                   <h3 className="font-heading text-2xl font-extrabold">{c.name}</h3>
                   <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-white/85">
-                    <span className="inline-flex items-center gap-1"><Users size={12} /> {byId[c.id]?.studentCount || 0} students</span>
-                    <span className="inline-flex items-center gap-1"><MapPin size={12} /> {byId[c.id]?.places?.length || 0} places</span>
+                    <span className="inline-flex items-center gap-1"><Users size={12} /> {plural(byId[c.id]?.studentCount || 0, 'student')}</span>
+                    <span className="inline-flex items-center gap-1"><MapPin size={12} /> {plural(byId[c.id]?.places?.length || 0, 'place')}</span>
                     <span>{upcomingCount(c.name)} upcoming</span>
                   </p>
                 </div>

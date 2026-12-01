@@ -12,10 +12,15 @@
   --success: #2ECC71;
   --warning: #F39C12;
   --bg-main: #F8F9FA;
+  --bg-main-rgb: 248 249 250;
   --bg-card: #FFFFFF;
+  --bg-card-rgb: 255 255 255;
   --text-primary: #2C3E50;
+  --text-primary-rgb: 44 62 80;
   --text-secondary: #506173;
+  --text-secondary-rgb: 80 97 115;
   --border: #E0E0E0;
+  --border-rgb: 224 224 224;
   --radius: 0.5rem;
   --background: 210 17% 98%;
   --foreground: 210 29% 24%;
@@ -39,10 +44,15 @@
 
 .dark {
   --bg-main: #0B0F17;
+  --bg-main-rgb: 11 15 23;
   --bg-card: #141B27;
+  --bg-card-rgb: 20 27 39;
   --text-primary: #E8ECF2;
+  --text-primary-rgb: 232 236 242;
   --text-secondary: #98A4B5;
+  --text-secondary-rgb: 152 164 181;
   --border: #2D3A4F;
+  --border-rgb: 45 58 79;
   --background: 219 35% 7%;
   --foreground: 216 25% 93%;
   --card: 218 32% 12%;
